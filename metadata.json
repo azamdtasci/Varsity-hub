@@ -1,6 +1,0 @@
-{
-  "name": "Varsity Hub",
-  "description": "Collegiate athletic facility booking and matchmaking portal with real-time capacity and dynamic schedules.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

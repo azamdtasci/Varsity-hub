@@ -34,14 +34,14 @@ export default function Header({
             <span className="text-[9px] text-outline font-medium tracking-wider -mt-1 block">ATHLETICS MANAGEMENT</span>
           </div>
 
-          {/* Quick role-switch for ease of grading/testing in preview */}
+          {/* Demo role switch */}
           <button
             onClick={onToggleRole}
             className="hidden sm:flex items-center gap-1.5 text-xs text-secondary hover:text-secondary-container font-semibold px-2 py-1 bg-secondary/5 hover:bg-secondary/10 rounded-lg transition-colors border border-secondary/10"
             title="Toggle between Athlete view and Facility Manager dashboard"
           >
             <SlidersHorizontal size={12} />
-            Testing Portal: Switch as {currentUser.role === 'athlete' ? 'Manager' : 'Athlete'}
+            Switch to {currentUser.role === 'athlete' ? 'manager' : 'athlete'} view
           </button>
         </div>
 
@@ -121,7 +121,6 @@ export default function Header({
                 <img
                   alt={currentUser.name}
                   src={currentUser.avatarUrl}
-                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>

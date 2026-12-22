@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  MapPin, 
-  Calendar, 
-  Clock, 
-  Plus, 
-  Search, 
-  Filter, 
-  X, 
-  Check, 
-  ArrowLeft,
-  Sparkles,
-  Info
-} from 'lucide-react';
+import { Users, MapPin, Calendar, Clock, Plus, Search, X, Check, Info } from 'lucide-react';
 import { Match } from '../types';
 
 interface MatchesViewProps {
@@ -38,7 +25,7 @@ export default function MatchesView({
   const [newDate, setNewDate] = useState('Today');
   const [newTime, setNewTime] = useState('06:00 PM');
   const [newLevel, setNewLevel] = useState<'Novice' | 'Intermediate' | 'Varsity Pro' | 'Advanced'>('Intermediate');
-  const [newGender, setNewGender] = useState<'Co-ed' | 'Men\'s' | 'Women\'s' | 'Open'>('Co-ed');
+  const [newGender] = useState<'Co-ed' | 'Men\'s' | 'Women\'s' | 'Open'>('Co-ed');
   const [newMaxPlayers, setNewMaxPlayers] = useState(10);
 
   // Available sport filter list
@@ -52,13 +39,13 @@ export default function MatchesView({
       return;
     }
 
-    // Hotlink image matching sport
-    let imgPath = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCLHtO2BLQykTVh4b3mYWnsEINV5n6fJgHKZW6RpndOAkWwqS52wjlXe2kCxYlpEuZ35kO7mTyWiPDOrDU_22wSbos4xMqdT4Nh6eydg6cTznhXl-6fTV2gG0H-vhX5zCM-4EpxSitTMnbdAwIvrJ8p25qHrm1PZ7b8uClHMAVkKfZ5vPXMk4OfR3mifhowGBOWIHp-aijFzdQUnoMHTfjPNNTjJKTO9TUJBa5tHAy_v8b_2NlbBypZNBQn3D99BTRaE6cpmzo6K3qn'; // default basketball
-    if (newSport === 'Tennis') imgPath = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcdOLsW_kZZQyoFt-soIO0doA56R3via7iAsy1LDy1RiEYC8MidTdEzsBsvkJYlxsUjoeFX0fGM7z5yEmvtpoohlNpgYylQYXHdDZTjrEEdRDjvNybKinMBihK9-oFJOCNXQSBxxVB-tyfUfkbqkSYQfNwG_MN0-CpSgt3dakxljt1EW41FngIvN7fqzRTewfpEg6bpUeaPRRWXdQHi7LqtRLs9rBd69uUSo-qsVepvnN36v_DLmvki67wV5oaef2yem8r3ZBBrn2C';
-    if (newSport === 'Soccer') imgPath = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDy7qMdTbu802rC6cVlVM1pJmRoMEDAkMOTlrNzPqMOAb6rS1JSIMaFnEIRdhaH3xtWYw56CCKANB8Xlvjv9ZFfXMQwyKxoO5XJSJJUr4dUI-sT1PL-Vr7qaXIa7P33ziEs9yJTVUrD5B2eT2cCbTs5s-5Lcz5QUU6EVqN-_EuZ7SqRz9jp4K2EKwrHXEXwtw4yBe78h315Fy8mniG871rxGJBQ-RXUkOkFH-jT2PgbPrSVFoLhDEn3-THIN5K33F6ATU40RM61tn9q';
-    if (newSport === 'Volleyball') imgPath = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCUq0A650KLtgNNtoLW7OnlyEX3tILsGBssejD7MSPjBirjiEihHQClbsI2Nu9Ly3rJlEkUauhiZ_vk65MQ7b7KCkE9Fbw_TywwfsxCXlTzdwYST5uY7Nio-UlnyodR3Z3CHz34wxgPc3C_obkpGlMFifEyh9JF6jNr9w4-W0KY0uj4uF-LWVuUZNewLgNq43c48ry9E2v9zzNLVYWd3cweioXtlO6oIFZteqD4kKtRjoiSnmsSuK--lzrnvVGIcRDP1AvzmaCacRFD';
+    // Image for the selected sport
+    let imgPath = '/images/bball-1.jpg';
+    if (newSport === 'Tennis') imgPath = '/images/tennis-center.jpg';
+    if (newSport === 'Soccer') imgPath = '/images/field-house.jpg';
+    if (newSport === 'Volleyball') imgPath = '/images/match-4.jpg';
 
-    const freshlyMintedMatch: Match = {
+    const newMatch: Match = {
       id: `match_usr_${Date.now()}`,
       title: newTitle,
       sport: newSport,
@@ -75,7 +62,7 @@ export default function MatchesView({
       participants: ['Alex Rivera']
     };
 
-    onHostMatch(freshlyMintedMatch);
+    onHostMatch(newMatch);
     setNewTitle('');
     setHostingModalOpen(false);
   };
@@ -94,9 +81,9 @@ export default function MatchesView({
       {/* Header Info details */}
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 prose max-w-none">
         <div className="space-y-1">
-          <h2 className="font-extrabold text-[32px] text-primary tracking-tight leading-none">Social Feed</h2>
+          <h2 className="font-extrabold text-[32px] text-primary tracking-tight leading-none">Matches</h2>
           <p className="text-on-surface-variant text-sm font-medium">
-            Discover community-led matches, join teams, and stay active with intramural pick-up games.
+            Find a match to join, or host your own.
           </p>
         </div>
         <div>
@@ -153,8 +140,8 @@ export default function MatchesView({
       {/* Matches Content feed list */}
       {filteredMatches.length === 0 ? (
         <div className="p-12 text-center bg-surface-container-lowest border border-outline-variant/30 rounded-2xl custom-shadow">
-          <p className="font-extrabold text-primary text-lg">No Match Found ⚽</p>
-          <p className="text-xs text-outline mt-1.5">Try widening filters or host a new match request!</p>
+          <p className="font-extrabold text-primary text-lg">No matches found</p>
+          <p className="text-xs text-outline mt-1.5">Change the filters or host a new match.</p>
           <button
             onClick={() => { setSelectedSport('All'); setSearchQuery(''); }}
             className="mt-4 px-4 py-2 bg-primary/5 text-primary border border-primary/20 text-xs font-bold rounded-lg hover:bg-primary/10 transition-colors"
@@ -176,7 +163,6 @@ export default function MatchesView({
                   <img
                     alt={m.title}
                     src={m.imageUrl}
-                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
                   {/* Category Accent Badge */}
@@ -250,7 +236,7 @@ export default function MatchesView({
                       disabled={isFull && !m.joined}
                       className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                         m.joined
-                          ? 'bg-green-150 border-2 border-green-600/35 text-green-800 hover:bg-green-600/10'
+                          ? 'bg-green-100 border-2 border-green-600/35 text-green-800 hover:bg-green-600/10'
                           : isFull
                           ? 'bg-surface-container-low text-outline border border-outline-variant cursor-not-allowed'
                           : 'bg-primary text-white hover:bg-primary-container'
@@ -259,12 +245,12 @@ export default function MatchesView({
                       {m.joined ? (
                         <>
                           <Check size={14} className="stroke-[3px]" />
-                          <span>Joined ✓ Leave Match</span>
+                          <span>Joined. Leave match</span>
                         </>
                       ) : isFull ? (
                         <span>Match Filled</span>
                       ) : (
-                        <span>Join Match Socially</span>
+                        <span>Join Match</span>
                       )}
                     </button>
                   </div>
@@ -283,10 +269,10 @@ export default function MatchesView({
             <div className="bg-primary text-white p-5 flex justify-between items-center">
               <div>
                 <h3 className="font-extrabold text-lg leading-tight flex items-center gap-1.5">
-                  <Sparkles size={18} className="text-secondary-container" />
-                  Host a New Game
+                  <Users size={18} className="text-secondary-container" />
+                  Host a Match
                 </h3>
-                <p className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mt-0.5">MATCHMAKER SOCIAL FEED</p>
+                <p className="text-[10px] text-white/70 font-semibold uppercase tracking-wider mt-0.5">NEW MATCH</p>
               </div>
               <button 
                 onClick={() => setHostingModalOpen(false)}
@@ -343,7 +329,7 @@ export default function MatchesView({
               {/* Form Row: Date & Time */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-on-surface uppercase">Date Day</label>
+                  <label className="text-xs font-bold text-on-surface uppercase">Day</label>
                   <select
                     value={newDate}
                     onChange={(e) => setNewDate(e.target.value)}
@@ -357,7 +343,7 @@ export default function MatchesView({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-on-surface uppercase font-sans">Target Time</label>
+                  <label className="text-xs font-bold text-on-surface uppercase font-sans">Time</label>
                   <input
                     type="text"
                     required
@@ -372,7 +358,7 @@ export default function MatchesView({
               {/* Form Row: Level & Max Players */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-on-surface uppercase">Skill Target</label>
+                  <label className="text-xs font-bold text-on-surface uppercase">Skill Level</label>
                   <select
                     value={newLevel}
                     onChange={(e) => setNewLevel(e.target.value as any)}
@@ -386,7 +372,7 @@ export default function MatchesView({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-on-surface uppercase">Size Limit (Players)</label>
+                  <label className="text-xs font-bold text-on-surface uppercase">Max Players</label>
                   <input
                     type="number"
                     min={2}
@@ -402,7 +388,7 @@ export default function MatchesView({
               <div className="p-3 bg-tertiary/5 border border-tertiary-container/30 rounded-xl flex items-start gap-2.5">
                 <Info size={14} className="text-tertiary shrink-0 mt-0.5" />
                 <p className="text-[10px] text-on-surface-variant font-medium leading-relaxed">
-                  As the primary coach/host, standard facility fees are automatically waived, and you earn <strong>+50 penalty-waiver points</strong> if the match fills up.
+                  You are added to the match automatically as the host.
                 </p>
               </div>
 

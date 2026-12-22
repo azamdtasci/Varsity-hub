@@ -1,21 +1,5 @@
 import { useState } from 'react';
-import { 
-  Calendar, 
-  MapPin, 
-  Users2, 
-  CheckCircle, 
-  HelpCircle, 
-  Clock, 
-  Zap, 
-  ChevronLeft, 
-  Info,
-  DollarSign, 
-  Smile, 
-  Wind,
-  Droplet,
-  Tv,
-  ShowerHead
-} from 'lucide-react';
+import { MapPin, Users2, CheckCircle, HelpCircle, Zap, ChevronLeft, Wind, Droplet, Tv, ShowerHead } from 'lucide-react';
 import { Facility, TimeSlot, Booking } from '../types';
 
 interface BookViewProps {
@@ -86,7 +70,7 @@ export default function BookView({
     onAddBooking(newBooking);
     setBookingConfirmed(true);
 
-    // Auto clear notification after 4 secs
+    // Hide the message after a few seconds
     setTimeout(() => {
       setBookingConfirmed(false);
     }, 4500);
@@ -104,7 +88,7 @@ export default function BookView({
 
   return (
     <div className="space-y-6">
-      {/* Back button simulation */}
+      {/* Back button */}
       <div className="flex items-center justify-between">
         <button 
           onClick={() => setSelectedFacilityId(facilities[0].id)} 
@@ -116,7 +100,7 @@ export default function BookView({
 
         {/* Dropdown selector for active facility */}
         <div className="flex items-center gap-2">
-          <label className="text-xs font-bold text-outline uppercase">Active Court:</label>
+          <label className="text-xs font-bold text-outline uppercase">Facility:</label>
           <select
             value={selectedFacilityId}
             onChange={(e) => {
@@ -139,8 +123,8 @@ export default function BookView({
           <div className="flex items-center gap-2">
             <CheckCircle size={18} className="text-green-600 shrink-0" />
             <div>
-              <p className="font-bold">Reservation Verified! 🎉</p>
-              <p className="font-normal text-xs text-green-700">Your spot is locked in. Added to your Profile Activity history.</p>
+              <p className="font-bold">Booking confirmed</p>
+              <p className="font-normal text-xs text-green-700">You can see it in your Profile.</p>
             </div>
           </div>
           <button 
@@ -162,7 +146,6 @@ export default function BookView({
             <img
               alt={activeFacility.name}
               src={activeFacility.imageUrl}
-              referrerPolicy="no-referrer"
               className="w-full h-full object-cover transition-all duration-300"
             />
             <div className="absolute top-4 left-4">
@@ -289,8 +272,8 @@ export default function BookView({
             {/* Duration Selector slider or buttons */}
             <div className="pt-2 flex justify-between items-center bg-surface-container-low p-3 rounded-xl">
               <div>
-                <p className="text-xs font-bold text-on-surface">Target Duration</p>
-                <p className="text-[10px] font-medium text-outline">Standard slot segments</p>
+                <p className="text-xs font-bold text-on-surface">Duration</p>
+                <p className="text-[10px] font-medium text-outline">Choose how long you need</p>
               </div>
               <div className="flex gap-1.5">
                 {['1h', '1.5h', '2h'].map((val) => (
@@ -352,11 +335,11 @@ export default function BookView({
 
           {/* Help box */}
           <div className="bg-tertiary text-white p-4 rounded-2xl flex items-center gap-3">
-            <HelpCircle className="text-tertiary-fixed-dim" size={24} />
+            <HelpCircle className="text-on-tertiary-container" size={24} />
             <div>
               <p className="font-extrabold text-xs">Need reservation help?</p>
               <p className="text-[10px] text-white/80 mt-0.5 leading-snug">
-                Contact our athletic division at <span className="underline">info@varsityhub.edu</span> for tournaments, clubs, or custom team practices.
+                Email <span className="underline">info@varsityhub.edu</span>.
               </p>
             </div>
           </div>

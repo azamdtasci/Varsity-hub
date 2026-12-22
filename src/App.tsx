@@ -26,7 +26,7 @@ export default function App() {
   const [alerts, setAlerts] = useState<Alert[]>(defaultAlerts);
   const [selectedFacilityId, setSelectedFacilityId] = useState<string>('bball_1');
 
-  // Multi-user role tester portal
+  // Switch between the athlete and manager demo users
   const handleToggleRole = () => {
     if (!currentUser) return;
     const isAthlete = currentUser.role === 'athlete';
@@ -46,7 +46,7 @@ export default function App() {
     setActiveTab('status');
   };
 
-  // Facility Status override behavior for Managers
+  // Managers can open or close a facility
   const handleToggleFacilityStatus = (facilityId: string) => {
     setFacilities(prev => prev.map(f => {
       if (f.id === facilityId) {
@@ -56,7 +56,7 @@ export default function App() {
           statusTag: currentlyOpen ? 'full' : 'available',
           currentOccupancy: currentlyOpen ? f.maxOccupancy : Math.round(f.maxOccupancy * 0.2),
           occupancyPercentage: currentlyOpen ? 100 : 20,
-          statusText: currentlyOpen ? 'Closed for maintenance drills.' : 'Open for athlete booking slots.'
+          statusText: currentlyOpen ? 'Closed for maintenance.' : 'Open for booking.'
         };
       }
       return f;
@@ -67,7 +67,7 @@ export default function App() {
   const handleAddBooking = (newBooking: Booking) => {
     setBookings(prev => [newBooking, ...prev]);
     
-    // Boost user rewards slightly on confirmed checkouts
+    // Add reward points for each booking
     if (currentUser && currentUser.role === 'athlete') {
       setCurrentUser(prev => prev ? {
         ...prev,
@@ -82,7 +82,7 @@ export default function App() {
     setBookings(prev => prev.filter(b => b.id !== bookingId));
 
     if (target && currentUser && currentUser.role === 'athlete') {
-      alert(`Reservation for ${target.facilityName} cancelled. Refunds/Waiver credits processed.`);
+      alert(`Reservation for ${target.facilityName} cancelled.`);
     }
   };
 
@@ -93,10 +93,10 @@ export default function App() {
 
   const handleJoinWaitlist = (facilityId: string) => {
     const fac = facilities.find(f => f.id === facilityId);
-    alert(`Added to the waitlist for ${fac?.name || 'court'} successfully! Waitlist Position: #3. We will text you once occupancy falls below 90%.`);
+    alert(`Added to the waitlist for ${fac?.name || 'court'}.`);
   };
 
-  // Social matchmaking join/leave logic
+  // Join or leave a match
   const handleJoinMatch = (matchId: string) => {
     setMatches(prev => prev.map(m => {
       if (m.id === matchId) {
@@ -123,10 +123,10 @@ export default function App() {
 
   const handleHostMatch = (newMatch: Match) => {
     setMatches(prev => [newMatch, ...prev]);
-    alert(`🎉 Successfully hosted Match "${newMatch.title}" on the Social Feed!`);
+    alert(`Match "${newMatch.title}" created.`);
   };
 
-  // Warning Alerts broadcasters
+  // Staff alerts
   const handleAddAlert = (newAlert: Alert) => {
     setAlerts(prev => [newAlert, ...prev]);
   };
@@ -135,7 +135,6 @@ export default function App() {
     setAlerts(prev => prev.filter(a => a.id !== id));
   };
 
-  // Guard: if not authenticated, show Login View
   if (!currentUser) {
     return <LoginView onLogin={handleLogin} />;
   }
@@ -207,14 +206,14 @@ export default function App() {
             {activeTab === 'alerts' && (
               <div className="space-y-6">
                 <section className="prose max-w-none">
-                  <h2 className="font-extrabold text-[32px] text-primary tracking-tight">Active Warning Alerts</h2>
-                  <p className="text-on-surface-variant text-sm font-medium">Configure all active maintenance rules and schedule safety deep-cleaning procedures.</p>
+                  <h2 className="font-extrabold text-[32px] text-primary tracking-tight">Staff Alerts</h2>
+                  <p className="text-on-surface-variant text-sm font-medium">Current maintenance and cleaning alerts.</p>
                 </section>
                 
                 <div className="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 custom-shadow max-w-lg">
-                  <p className="font-bold text-sm text-primary mb-3">Broadcast Stream Status</p>
+                  <p className="font-bold text-sm text-primary mb-3">Active alerts</p>
                   <p className="text-xs text-on-surface-variant leading-relaxed mb-4">
-                    Active alerts are pushed immediately to all logging student-athletes. Ensure clarity and provide completion ETAs where possible to prevent panic of equipment shortages.
+                    Add or remove alerts from the Dashboard tab.
                   </p>
 
                   <div className="space-y-3">
@@ -232,7 +231,7 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Bottom Navigator for mobile responsive targets */}
+      {/* Mobile navigation */}
       <BottomNav
         currentUser={currentUser}
         activeTab={activeTab}

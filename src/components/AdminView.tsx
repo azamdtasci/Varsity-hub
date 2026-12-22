@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  ShieldAlert, 
-  Activity, 
-  Check, 
-  X, 
-  AlertTriangle, 
-  BellRing, 
-  SlidersHorizontal,
-  FolderOpen,
-  Plus, 
-  Trash2,
-  Lock,
-  DoorOpen
-} from 'lucide-react';
+import { ShieldAlert, Activity, Check, X, AlertTriangle, BellRing, SlidersHorizontal, FolderOpen, Plus, Trash2 } from 'lucide-react';
 import { Facility, Alert } from '../types';
 import { mockPendingRequests } from '../data';
 
@@ -56,7 +43,7 @@ export default function AdminView({
     const newAlert: Alert = {
       id: `alert_usr_${Date.now()}`,
       title: alertTitle,
-      description: `Manual Staff broadcast submitted at ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}. Check details immediately.`,
+      description: `Posted by staff at ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}.`,
       badge: 'urgent',
       type: alertType
     };
@@ -71,7 +58,7 @@ export default function AdminView({
       <section className="space-y-1 prose max-w-none">
         <h2 className="font-extrabold text-[32px] text-primary tracking-tight leading-none">Manager Dashboard</h2>
         <p className="text-on-surface-variant text-sm font-medium">
-          Logged in as <strong>Alex Carter (Staff Supervisor)</strong>. Oversee campus facilities and approve reservation queues.
+          Logged in as <strong>Alex Carter (Staff Supervisor)</strong>. Manage facilities, bookings and alerts.
         </p>
       </section>
 
@@ -79,27 +66,27 @@ export default function AdminView({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
         <div className="p-5 bg-primary text-white rounded-2xl border border-primary-container custom-shadow flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#93b2ff]">Active Checkout Total</span>
-            <p className="font-extrabold text-3xl leading-snug">148 Students</p>
-            <p className="text-[10px] text-white/70">Occupancy index high today</p>
+            <span className="text-[10px] uppercase font-bold tracking-widest text-[#93b2ff]">Students Checked In</span>
+            <p className="font-extrabold text-3xl leading-snug">{facilities.reduce((sum, f) => sum + f.currentOccupancy, 0)} Students</p>
+            <p className="text-[10px] text-white/70">Across all facilities</p>
           </div>
           <Activity size={32} className="opacity-80 animate-pulse text-[#93b2ff]" />
         </div>
 
         <div className="p-5 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 custom-shadow flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-outline">Active Staff Alerts</span>
-            <p className="font-extrabold text-3xl text-secondary leading-snug">{alerts.length} Broadcasts</p>
-            <p className="text-[10px] text-on-surface-variant">Maintenance & Cleaning priorities</p>
+            <span className="text-[10px] uppercase font-bold tracking-widest text-outline">Staff Alerts</span>
+            <p className="font-extrabold text-3xl text-secondary leading-snug">{alerts.length} Active</p>
+            <p className="text-[10px] text-on-surface-variant">Maintenance and cleaning</p>
           </div>
           <ShieldAlert size={32} className="text-secondary opacity-80" />
         </div>
 
         <div className="p-5 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 custom-shadow flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-outline">Open Reservation Requests</span>
-            <p className="font-extrabold text-3xl text-[#002b6d] leading-snug">{requests.length} Queued</p>
-            <p className="text-[10px] text-on-surface-variant">Intramural & Club approvals</p>
+            <span className="text-[10px] uppercase font-bold tracking-widest text-outline">Booking Requests</span>
+            <p className="font-extrabold text-3xl text-[#002b6d] leading-snug">{requests.length} Pending</p>
+            <p className="text-[10px] text-on-surface-variant">Waiting for approval</p>
           </div>
           <FolderOpen size={32} className="text-primary opacity-80" />
         </div>
@@ -111,8 +98,8 @@ export default function AdminView({
         <div className="lg:col-span-7 bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 custom-shadow space-y-4">
           <div className="flex justify-between items-center pb-2 border-b border-outline-variant/30">
             <div>
-              <h3 className="font-extrabold text-[18px] text-primary">Live Court Toggle Override</h3>
-              <p className="text-xs text-outline font-medium">Quick state switch for students booking calendars</p>
+              <h3 className="font-extrabold text-[18px] text-primary">Facility Status</h3>
+              <p className="text-xs text-outline font-medium">Open or close a facility</p>
             </div>
             <SlidersHorizontal size={18} className="text-primary opacity-65" />
           </div>
@@ -127,7 +114,6 @@ export default function AdminView({
                       <img 
                         alt="Court Thumbnail" 
                         src={fac.imageUrl} 
-                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover" 
                       />
                     </div>
@@ -142,7 +128,7 @@ export default function AdminView({
                     <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
                       isOpen ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                     }`}>
-                      {isOpen ? 'AVAILABLE' : 'CLOSED/AT CAPACITY'}
+                      {isOpen ? 'AVAILABLE' : 'CLOSED / FULL'}
                     </span>
 
                     {/* Checkbox-style dynamic Toggler switch */}
@@ -150,7 +136,7 @@ export default function AdminView({
                       type="button"
                       onClick={() => onToggleFacilityStatus(fac.id)}
                       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        isOpen ? 'bg-green-600' : 'bg-red-650'
+                        isOpen ? 'bg-green-600' : 'bg-red-600'
                       }`}
                     >
                       <span
@@ -175,8 +161,8 @@ export default function AdminView({
 
             {requests.length === 0 ? (
               <div className="p-8 text-center bg-surface-container-low rounded-xl border border-dashed border-outline-variant">
-                <p className="text-xs font-bold text-green-800">Clear queue! No pending requests.</p>
-                <p className="text-[10px] text-outline mt-0.5">All student club reservations are finalized.</p>
+                <p className="text-xs font-bold text-green-800">No pending requests.</p>
+                <p className="text-[10px] text-outline mt-0.5">All requests have been reviewed.</p>
               </div>
             ) : (
               <div className="space-y-3 max-h-[240px] overflow-y-auto hide-scrollbar">
@@ -203,15 +189,15 @@ export default function AdminView({
 
                         {state ? (
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                            state === 'approved' ? 'bg-green-150 text-green-800' : 'bg-red-150 text-red-800'
+                            state === 'approved' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                           }`}>
-                            {state === 'approved' ? 'Approved ✓' : 'Rejected X'}
+                            {state === 'approved' ? 'Approved' : 'Rejected'}
                           </span>
                         ) : (
                           <div className="flex items-center gap-1 shrink-0">
                             <button
                               onClick={() => handleApprove(req.id, 'approved')}
-                              className="p-1 bgColor bg-green-100 hover:bg-green-200 rounded text-green-800 transition-colors cursor-pointer"
+                              className="p-1 bg-green-100 hover:bg-green-200 rounded text-green-800 transition-colors cursor-pointer"
                               title="Approve Reservation"
                             >
                               <Check size={14} className="stroke-[3.5px]" />
@@ -237,13 +223,13 @@ export default function AdminView({
           <div className="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 custom-shadow space-y-4">
             <h3 className="font-extrabold text-[18px] text-primary flex items-center gap-1.5">
               <BellRing size={18} className="text-secondary animate-swing" />
-              Broadcaster Alerts
+              Staff Alerts
             </h3>
 
             {/* List Active Alerts */}
             <div className="space-y-2.5 max-h-[200px] overflow-y-auto pr-1 hide-scrollbar">
               {alerts.length === 0 ? (
-                <p className="text-[11px] text-outline text-center py-4 font-semibold">No active warnings issued to students.</p>
+                <p className="text-[11px] text-outline text-center py-4 font-semibold">No active alerts.</p>
               ) : (
                 alerts.map((a) => (
                   <div key={a.id} className="p-3 bg-red-500/5 rounded-xl border border-red-500/10 flex items-start gap-2 justify-between">
@@ -271,7 +257,7 @@ export default function AdminView({
             {/* Set alert input form */}
             <form onSubmit={handleAddCustomAlert} className="pt-2 border-t border-outline-variant/40 space-y-3">
               <div>
-                <label className="block text-[10px] font-bold text-outline uppercase tracking-wider mb-1">Issue Student broadcast alert</label>
+                <label className="block text-[10px] font-bold text-outline uppercase tracking-wider mb-1">New alert</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -300,7 +286,7 @@ export default function AdminView({
                     onChange={() => setAlertType('maintenance')}
                     className="accent-primary"
                   />
-                  <span>🛠️ Maintenance Alert</span>
+                  <span>Maintenance</span>
                 </label>
                 <label className="flex items-center gap-1.5 text-[10px] font-bold text-on-surface-variant cursor-pointer">
                   <input
@@ -310,7 +296,7 @@ export default function AdminView({
                     onChange={() => setAlertType('cleaning')}
                     className="accent-primary"
                   />
-                  <span>🧹 Deep Clean Alert</span>
+                  <span>Cleaning</span>
                 </label>
               </div>
             </form>

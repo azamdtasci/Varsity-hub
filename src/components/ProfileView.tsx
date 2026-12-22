@@ -1,18 +1,5 @@
 import { useState, useEffect } from 'react';
-import { 
-  CheckCircle, 
-  Smile, 
-  Award, 
-  Flame, 
-  Calendar, 
-  LogOut, 
-  ShieldCheck, 
-  Lock, 
-  Clock, 
-  X,
-  CreditCard,
-  UserCheck
-} from 'lucide-react';
+import { Award, Flame, LogOut, X } from 'lucide-react';
 import { User, Booking, NotificationPreferences } from '../types';
 
 interface ProfileViewProps {
@@ -36,12 +23,10 @@ export default function ProfileView({
     { id: 'c4', label: 'Concussion Safety Test verified', checked: false },
   ]);
 
-  // Reactive verification clearance score
   const [clearanceScore, setClearanceScore] = useState(50);
 
   useEffect(() => {
     const checkedCount = checklist.filter(c => c.checked).length;
-    setChecklist(prev => prev); // keep static reference
     setClearanceScore(Math.round((checkedCount / checklist.length) * 100));
   }, [checklist]);
 
@@ -80,7 +65,6 @@ export default function ProfileView({
             <img 
               alt={currentUser.name} 
               src={currentUser.avatarUrl} 
-              referrerPolicy="no-referrer"
               className="w-full h-full object-cover" 
             />
           </div>
@@ -99,7 +83,7 @@ export default function ProfileView({
               className="mt-3 inline-flex items-center gap-1 bg-error/5 text-error hover:bg-error/10 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors border border-error/10"
             >
               <LogOut size={12} />
-              Logout from System
+              Log out
             </button>
           </div>
         </div>
@@ -121,7 +105,7 @@ export default function ProfileView({
               <Award className="text-secondary" size={20} />
               <span className="font-extrabold text-3xl text-primary leading-none">{currentUser.rewardPoints}</span>
             </div>
-            <span className="text-[10px] text-outline font-extrabold uppercase tracking-widest mt-1.5">V-Hub Points</span>
+            <span className="text-[10px] text-outline font-extrabold uppercase tracking-widest mt-1.5">Points</span>
           </div>
 
           <div className="p-6 flex flex-col justify-center items-center text-center">
@@ -147,13 +131,13 @@ export default function ProfileView({
               <span className={`px-2.5 py-1 text-[11px] font-extrabold uppercase rounded shadow-sm ${
                 clearanceScore >= 100 
                   ? 'bg-green-100 text-green-800' 
-                  : 'bg-orange-100 text-orange-850'
+                  : 'bg-orange-100 text-orange-800'
               }`}>
                 {clearanceScore >= 100 ? 'CLEARED' : 'PENDING'}
               </span>
             </div>
 
-            {/* Circular meter layout simulation with pure Tailwind */}
+            {/* Clearance meter */}
             <div className="flex flex-col items-center justify-center p-4 bg-surface-container-low rounded-xl">
               <div className="relative w-32 h-32 flex items-center justify-center">
                 {/* SVG Radial Meter */}
@@ -186,8 +170,8 @@ export default function ProfileView({
               </div>
               <p className="text-[10px] text-center font-semibold text-on-surface-variant mt-4 max-w-[220px]">
                 {clearanceScore >= 100 
-                  ? 'Awesome! You have complete priority access to all Varsity courts.' 
-                  : 'Submit remaining files to avoid automated booking locks.'}
+                  ? 'All documents are complete.' 
+                  : 'Some documents are still missing.'}
               </p>
             </div>
 
@@ -246,7 +230,6 @@ export default function ProfileView({
                       <img 
                         alt="Court Thumbnail" 
                         src={b.facilityImageUrl} 
-                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover" 
                       />
                     </div>
@@ -283,14 +266,14 @@ export default function ProfileView({
 
           {/* Preferences controls panel */}
           <div className="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 custom-shadow space-y-4">
-            <h3 className="font-extrabold text-sm uppercase tracking-widest text-[#002b6d]">Alert & System Settings</h3>
+            <h3 className="font-extrabold text-sm uppercase tracking-widest text-[#002b6d]">Notification Settings</h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {[
-                { title: 'Booking Reminders', desc: '1-hour pre-flight SMS notification', key: 'bookingReminders' as keyof NotificationPreferences },
-                { title: 'Match Social Invites', desc: 'Alert when a soccer or b-ball match has slot voids', key: 'matchInvitations' as keyof NotificationPreferences },
-                { title: 'Facility Load Warnings', desc: 'Daily peak-usage capacity bulletins', key: 'facilityUpdates' as keyof NotificationPreferences },
-                { title: 'Promotional Offers', desc: 'Varsity snack bars discount rewards points updates', key: 'promotionalEvents' as keyof NotificationPreferences },
+                { title: 'Booking Reminders', desc: 'Reminder 1 hour before a booking', key: 'bookingReminders' as keyof NotificationPreferences },
+                { title: 'Match Invites', desc: 'When a match has open spots', key: 'matchInvitations' as keyof NotificationPreferences },
+                { title: 'Facility Updates', desc: 'When a facility is busy', key: 'facilityUpdates' as keyof NotificationPreferences },
+                { title: 'Promotional Offers', desc: 'Offers and reward points', key: 'promotionalEvents' as keyof NotificationPreferences },
               ].map((pref) => (
                 <div key={pref.key} className="flex justify-between items-start p-3 bg-surface-container-low rounded-xl border border-outline-variant/20">
                   <div className="space-y-0.5 pr-2">

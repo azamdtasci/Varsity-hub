@@ -1,4 +1,4 @@
-import { Flame, Info, Star, ShieldAlert, Waves, Users2, Dumbbell } from 'lucide-react';
+import { Info, Star, Waves } from 'lucide-react';
 import { Facility } from '../types';
 
 interface StatusViewProps {
@@ -24,11 +24,11 @@ export default function StatusView({
       <section className="space-y-1.5 prose max-w-none">
         <h2 className="font-extrabold text-[32px] text-primary tracking-tight leading-none">Live Capacity</h2>
         <p className="text-on-surface-variant text-sm font-medium">
-          Real-time facility load indicators and performance statistics across the university campus.
+          See how busy each campus facility is.
         </p>
       </section>
 
-      {/* Bento Grid layout as seen in mockup 2 */}
+      {/* Facility cards */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
         {/* Primary/Large Card: Main Gym (8-cols wide) */}
         <div className="lg:col-span-8 bg-surface-container-lowest rounded-2xl custom-shadow overflow-hidden flex flex-col md:flex-row border border-outline-variant/30 transition-all">
@@ -36,7 +36,6 @@ export default function StatusView({
             <img
               alt="Main Fitness Center"
               src={gym.imageUrl}
-              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
             <div className="absolute top-4 left-4">
@@ -69,7 +68,7 @@ export default function StatusView({
               </div>
               
               <p className="text-on-surface-variant text-sm leading-relaxed font-normal">
-                {gym.statusText} Standard weights, squat racks, and core cages are free, but high cardio treadmills have 10-minute waiting sessions.
+                {gym.statusText}
               </p>
             </div>
             
@@ -125,7 +124,6 @@ export default function StatusView({
             <img
               alt="Basketball courts"
               src={courts.imageUrl}
-              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </div>
@@ -149,7 +147,7 @@ export default function StatusView({
               onClick={() => onJoinWaitlist(courts.id)}
               className="mt-3 px-4 py-2 border border-outline-variant text-[11px] font-bold rounded-lg hover:border-primary hover:text-primary transition-colors cursor-pointer"
             >
-              Get Waitlist ID
+              Join Waitlist
             </button>
           </div>
         </div>
@@ -160,7 +158,6 @@ export default function StatusView({
             <img
               alt="Tennis center matches"
               src={tennis.imageUrl}
-              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </div>
@@ -171,7 +168,7 @@ export default function StatusView({
             
             <div className="flex items-center gap-2 mt-1">
               <span className="w-2 h-2 rounded-full bg-primary-container"></span>
-              <span className="text-primary font-bold text-[11px] uppercase tracking-wide">OPEN PLAN ({tennis.occupancyPercentage}%)</span>
+              <span className="text-primary font-bold text-[11px] uppercase tracking-wide">OPEN ({tennis.occupancyPercentage}%)</span>
             </div>
             
             <div className="mt-3 stadium-track">
@@ -220,7 +217,7 @@ export default function StatusView({
         <div>
           <h4 className="font-bold text-sm">Medical Clearance Reminder</h4>
           <p className="text-xs text-white/80 leading-relaxed mt-1">
-            Student athletes have automatic priority booking, but must submit an updated medical clearance form to prevent profile reservation locks. Complete your clearance today via the Profile tab.
+            Keep your medical clearance up to date. You can check it in the Profile tab.
           </p>
         </div>
       </div>
